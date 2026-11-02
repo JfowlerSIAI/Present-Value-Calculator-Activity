@@ -30,3 +30,24 @@ Native controls provide the complete keyboard and single-pointer route. SVG is a
 Verify $1,000 at year 1/10% = $909.09, years 1–3 = $2,486.85, and initial net = $486.85. Test zero rate/year/amount, negative payments, cancellation, coincident dates, all limits and invalid inputs, unrounded summation, and monotonic discounting. Browser-check editing, selection, drag and alternatives, all prompts, keyboard focus, file opening, and 1280/640/375/320px layouts; smoke-check all seven collection pages. Record evidence and limitations in VERIFICATION.md (in the authoring collection).
 
 Commit and push privately, then freeze at verified v1 until the user returns with David's review instructions. No publishing, deployment, outreach, monitoring, or further feature work. The existing two frozen games remain unchanged.
+
+## Approved development revision — 2026-10-13
+
+Eric McKee approved adoption of JfowlerSIAI's public PR #2, commit `895a8b65da5eae94f0b44f28e506cd238fc65d19`, based on `7e38e39958e2064e8b607c6e3691279afd184e0a`. The v1 specification above is retained as history; this revision supersedes its fixed timeline, no-history behavior, and development freeze. David's review is invited. Public transfer, merging, and deployment are separate tasks.
+
+
+The original economics and ranges remain unchanged. The approved development revision includes:
+
+- A fitted timeline with a five-year minimum and one explicit 0–30 view. Whole-year ticks are used for horizons up to ten years; otherwise five-year ticks. Date controls always allow 0–30. During dragging, the horizon is held and the pointer moves within that displayed horizon.
+- An optional dollar-scale hold, which expands if necessary but never clips values. Turning the hold off resumes automatic scaling.
+- An in-memory comparison: a copied rate and full payment schedule, signed table of saved/current differences, restore, and clear. No persistence or transmission. Re-saving replaces the one snapshot.
+- Undo/redo of up to 100 model edits, including prompt loading and reset. Sequential input events within one edit and a completed drag are grouped. A new edit clears redo; undo restores prompt identity but clears any prior checked completion. Invalid drafts must be corrected before undo/redo, saving/restoring a comparison, CSV export, or the print button. Reset and prompt loading intentionally replace drafts as in v1.
+- A collapsible net-PV sensitivity chart sampled at 0.5 percentage-point intervals over 0–25%, an exact current-rate marker, and a table at 0, 5, 10, 15, 20, 25%, plus the current rate. This is not an IRR solver; signed net PV need not be monotonic.
+- Local CSV export of unrounded values and a printable current-experiment worksheet. No input limit, compounding convention, future-value mode, or inflation mode changes.
+
+Acceptance: all v1 checks plus comparison independence and restoration after deletion of the original `p1`; undo/redo and scenario recovery; scale holding/expansion and fitted endpoints; negative and turning sensitivity curves; exported full-precision totals; expanded mobile layout; selected-state hover contrast.
+
+
+All focused repairs in PR #2 are included: every edit attempt invalidates prompt completion, invalid drafts have a visible last-valid-value warning, cent/zero chart scaling is faithful, crowded bars have exact-date stems, cancelled drags restore their starting year, and selected-hover contrast is maintained. Prediction questions are discussion prompts; no submitted answer, grade, or prediction validation is added.
+
+`js/lab.js` exposes `PresentValueLab` in the browser and CommonJS in Node: `copy(state)`, `sensitivity(state)`, `compare(saved,current)`, and `csv(state)`. These functions use the validated DOM-free model. Playwright and axe-core are pinned developer-only dependencies; the delivered page loads only local classic scripts. Preserve the MIT license and JfowlerSIAI contribution credit alongside the original credits. Fresh adoption verification is in VERIFICATION.md (in the authoring collection); the imported REVIEW.md is historical contributor evidence. Freeze again after verification pending Eric's desktop/phone review and requested corrections.

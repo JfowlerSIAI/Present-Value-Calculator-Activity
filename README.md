@@ -2,10 +2,11 @@
 
 **[Click Here to Launch the Interactive Activity](https://financeprofessormckee.github.io/Present-Value-Calculator-Activity/)**
 
-> **Status:** v1 prototype under review with David Friedman. Not yet accessibility-audited
-> for teaching release.
+> **Status:** revised development version (November 2026), under review with David Friedman.
+> Not yet accessibility-audited for teaching release. Review notes for this revision are in
+> [REVIEW.md](REVIEW.md).
 
-Make discounting and the addition of dated cash flows visible. Students edit receipts and outflows, move payments earlier or later, and change the annual rate. Outlined bars show face amounts; hatched bars show present values. A table, signed totals, and a worked formula give the same results numerically.
+Make discounting and the addition of dated cash flows visible. Students edit receipts and outflows, move payments earlier or later, and change the annual rate. Outlined bars show face amounts; hatched bars show present values. A table, signed totals, and a worked formula give the same results numerically. This revision adds an experiment lab: fitted or full timelines, a scale hold, saved comparisons, edit history, optional net-PV sensitivity, prediction prompts, CSV export, and a printable worksheet.
 
 ## Educator Guide: Classroom Integration
 
